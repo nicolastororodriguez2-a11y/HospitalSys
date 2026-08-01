@@ -37,7 +37,7 @@ public class Pacientes {
     private String telefono;
 
     @NotBlank(message = "La direccion es obligatoria")
-    private String dirccion;
+    private String direccion;
 
     @NotBlank(message = "La EPS es obligatoria")
     private String eps;

@@ -8,7 +8,7 @@ import lombok.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "inentario")
+@Table(name = "inventario")
 @Getter
 @Setter
 @NoArgsConstructor

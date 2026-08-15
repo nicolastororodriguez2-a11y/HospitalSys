@@ -9,9 +9,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <title th:text="${pacientes.id_paciente == null}
-            ? 'Registrar Paciente'
-            : 'Editar Paciente'">
-        Formulario Pacientes
+            ? 'Registrar Pacientes'
+            : 'Editar Pacientes'">
+        Formulario De Pacientes
     </title>
 
     <!-- Tailwind CSS -->
@@ -33,10 +33,10 @@
 
             <h1 class="text-2xl font-bold text-white"
                 th:text="${pacientes.id_paciente == null}
-                ? 'Registrar Paciente'
-                : 'Editar Paciente'">
+                ? 'Registrar Pacientes'
+                : 'Editar Pacientes'">
 
-                Formulario Paciente
+                Formulario Pacientes
 
             </h1>
 
@@ -268,6 +268,51 @@
 
                 </div>
 
+                <!-- Fecha de nacimiento-->
+                <div>
+
+                    <label for="fechaNacimiento"
+                           class="mb-2 block text-sm font-semibold text-slate-700">
+
+                        Fecha de nacimiento
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <input type="date"
+                               id="fechaNacimiento"
+                               th:field="*{fechaNacimiento}"
+                               required
+                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    </div>
+
+                    <p th:if="${#fields.hasErrors('fechaNacimiento')}"
+                       th:errors="*{fechaNacimiento}"
+                       class="mt-2 text-sm font-medium text-red-600">
+                    </p>
+
+                </div>
+
 
                 <!-- Teléfono -->
                 <div>
@@ -317,56 +362,6 @@
 
                 </div>
 
-
-                <!-- Fecha de nacimiento -->
-                <div>
-
-                    <label for="fechaNacimiento"
-                           class="mb-2 block text-sm font-semibold text-slate-700">
-
-                        Fecha de nacimiento
-                        <span class="text-red-500">*</span>
-
-                    </label>
-
-                    <div class="relative">
-
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 fill="none"
-                                 viewBox="0 0 24 24"
-                                 stroke-width="1.8"
-                                 stroke="currentColor"
-                                 class="h-5 w-5">
-
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
-
-                            </svg>
-
-                        </div>
-
-                        <input type="date"
-                               id="fechaNacimiento"
-                               th:field="*{fechaNacimiento}"
-                               placeholder="Ingrese  fechaNacimiento"
-                               minlength="2"
-                               maxlength="60"
-                               required
-                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
-
-                    </div>
-
-                    <p th:if="${#fields.hasErrors('fechaNacimiento')}"
-                       th:errors="*{fechaNacimiento}"
-                       class="mt-2 text-sm font-medium text-red-600">
-                    </p>
-
-                </div>
-
-
                 <!-- Direccion -->
                 <div>
 
@@ -391,7 +386,7 @@
 
                                 <path stroke-linecap="round"
                                       stroke-linejoin="round"
-                                      d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+                                      d="M18 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.75 12a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM15 13.5a6 6 0 0 0-6 6h12a6 6 0 0 0-6-6ZM6.75 13.5a5.25 5.25 0 0 0-5.25 5.25h5.625a7.458 7.458 0 0 1 1.178-3.628A5.225 5.225 0 0 0 6.75 13.5Z"/>
 
                             </svg>
 
@@ -415,32 +410,46 @@
 
                 </div>
 
-
-                <!-- EPS -->
+                <!-- Eps -->
                 <div>
 
                     <label for="eps"
                            class="mb-2 block text-sm font-semibold text-slate-700">
+
                         EPS
                         <span class="text-red-500">*</span>
+
                     </label>
 
-                    <select id="eps"
-                            th:field="*{eps}"
-                            required
-                            class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 px-4 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                    <div class="relative">
 
-                        <option value="">Seleccione una EPS</option>
-                        <option value="Nueva EPS">Nueva EPS</option>
-                        <option value="Sura">Sura</option>
-                        <option value="Sanitas">Sanitas</option>
-                        <option value="Coosalud">Coosalud</option>
-                        <option value="Famisanar">Famisanar</option>
-                        <option value="Compensar">Compensar</option>
-                        <option value="Salud Total">Salud Total</option>
-                        <option value="SOS">SOS</option>
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
 
-                    </select>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M18 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.75 12a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM15 13.5a6 6 0 0 0-6 6h12a6 6 0 0 0-6-6ZM6.75 13.5a5.25 5.25 0 0 0-5.25 5.25h5.625a7.458 7.458 0 0 1 1.178-3.628A5.225 5.225 0 0 0 6.75 13.5Z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <input type="text"
+                               id="eps"
+                               th:field="*{eps}"
+                               placeholder="Ingrese la eps"
+                               minlength="2"
+                               maxlength="60"
+                               required
+                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    </div>
 
                     <p th:if="${#fields.hasErrors('eps')}"
                        th:errors="*{eps}"
@@ -449,27 +458,78 @@
 
                 </div>
 
-
                 <!-- Genero -->
                 <div>
 
                     <label for="genero"
                            class="mb-2 block text-sm font-semibold text-slate-700">
-                        Género
+
+                        Genero
                         <span class="text-red-500">*</span>
+
                     </label>
 
-                    <select id="genero"
-                            th:field="*{genero}"
-                            required
-                            class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 px-4 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                    <div class="relative">
 
-                        <option value="">Seleccione un género</option>
-                        <option value="Masculino">Masculino</option>
-                        <option value="Femenino">Femenino</option>
-                        <option value="Otro">Otro</option>
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
 
-                    </select>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <select id="genero"
+                                th:field="*{genero}"
+                                required
+                                class="form-input w-full appearance-none rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-10 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                            <option value="">
+                                Seleccione el genero
+                            </option>
+
+                            <option value="Masculino">
+                                Masculino
+                            </option>
+
+                            <option value="Femenino">
+                                Femenino
+                            </option>
+
+                            <option value="Otro">
+                                Otro
+                            </option>
+
+
+                        </select>
+
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="2"
+                                 stroke="currentColor"
+                                 class="h-4 w-4">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
 
                     <p th:if="${#fields.hasErrors('genero')}"
                        th:errors="*{genero}"
@@ -477,9 +537,11 @@
                     </p>
 
                 </div>
+            </div>
 
 
-                <!-- Botones -->
+
+            <!-- Botones -->
             <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
 
                 <a th:href="@{/view/pacientes}"
@@ -519,7 +581,7 @@
                     </svg>
 
                     <span th:text="${pacientes.id_paciente == null}
-                          ? 'Registrar paciente'
+                          ? 'Registrar Paciente'
                           : 'Guardar cambios'">
 
                         Guardar

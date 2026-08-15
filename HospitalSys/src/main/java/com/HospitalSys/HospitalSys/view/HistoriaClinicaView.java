@@ -18,10 +18,10 @@ public class HistoriaClinicaView {
     @Autowired
     private HistoriaClinicaRepository historiaClinicaRepository;
 
-    @GetMapping("/view/histiaclinica")
+    @GetMapping("/view/historiaclinica")
     public String lista(Model model){
         model.addAttribute("historiaclinica", historiaClinicaRepository.findAll());
-        return "historiaclinica/lits";
+        return "historiaclinica/list";
     }
     @GetMapping("/view/historiaclinica/form")
     public String form(Model model){
@@ -41,7 +41,7 @@ public class HistoriaClinicaView {
             return "redirect:/view/historiaclinica";
         }
         model.addAttribute("historiaclinica",historiaClinica);
-        return "agendarcitas/form";
+        return "historiaclinica/form";
     }
     @PostMapping("/view/historiaclinica/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes ra){

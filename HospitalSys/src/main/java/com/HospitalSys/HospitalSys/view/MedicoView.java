@@ -18,7 +18,7 @@ public class MedicoView {
 
     @GetMapping("/view/medico")
     public String lista(Model model){
-        model.addAttribute("medicos", medicoRepository.findAll());
+        model.addAttribute("medico", medicoRepository.findAll());
         return "medico/list";
     }
     @GetMapping("/view/medico/form")

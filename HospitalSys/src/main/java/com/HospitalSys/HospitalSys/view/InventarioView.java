@@ -18,35 +18,35 @@ public class InventarioView {
     @Autowired
     private InventarioRepository inventarioRepository;
 
-    @GetMapping("/view/iventario")
+    @GetMapping("/view/inventario")
     public String lista(Model model){
-        model.addAttribute("iventario", inventarioRepository.findAll());
-        return "iventario/lits";
+        model.addAttribute("inventario", inventarioRepository.findAll());
+        return "inventario/list";
     }
-    @GetMapping("/view/iventario/form")
+    @GetMapping("/view/inventario/form")
     public String form(Model model){
-        model.addAttribute("iventario", new Inventario());
-        return "iventario/form";
+        model.addAttribute("inventario", new Inventario());
+        return "inventario/form";
     }
-    @PostMapping("/view/iventario/save")
+    @PostMapping("/view/inventario/save")
     public String save(@ModelAttribute Inventario inventario, RedirectAttributes ra){
         inventarioRepository.save(inventario);
         ra.addFlashAttribute("message","Inventario creada con exito");
-        return "redirect:/view/iventario";
+        return "redirect:/view/inventario";
     }
-    @GetMapping("/view/iventario/update/{id}")
+    @GetMapping("/view/inventario/update/{id}")
     public String update(@PathVariable Long id, Model model){
         Inventario inventario=inventarioRepository.findById(id).orElse(null);
         if (inventario==null){
-            return "redirect:/view/iventario";
+            return "redirect:/view/inventario";
         }
-        model.addAttribute("iventario",inventario);
-        return "iventario/form";
+        model.addAttribute("inventario",inventario);
+        return "inventario/form";
     }
-    @PostMapping("/view/iventario/delete/{id}")
+    @PostMapping("/view/inventario/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes ra){
         inventarioRepository.deleteById(id);
         ra.addFlashAttribute("message","Inventario eliminada con exito");
-        return "redirect:/view/iventario";
+        return "redirect:/view/inventario";
     }
 }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menú HospitalSys</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+<aside th:fragment="menu"
+       class="fixed left-0 top-0 flex h-screen w-64 flex-col bg-slate-900 text-white shadow-xl">
+
+    <!-- Encabezado -->
+    <div class="border-b border-slate-700 px-6 py-6">
+
+        <h1 class="text-2xl font-bold">
+            🏥 HospitalSys
+        </h1>
+
+        <p class="mt-1 text-sm text-slate-400">
+            Sistema de Gestión Hospitalaria
+        </p>
+
+    </div>
+
+
+    <!-- Menú -->
+    <nav class="flex-1 px-4 py-6">
+
+        <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Menú principal
+        </p>
+
+        <div class="space-y-2">
+
+            <a href="/view/inicio"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>🏠</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="/view/usuarios"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>👤</span>
+                <span>Usuarios</span>
+            </a>
+
+            <a href="/view/pacientes"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>🧑</span>
+                <span>Pacientes</span>
+            </a>
+
+            <a href="/view/medico"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>👨‍⚕️</span>
+                <span>Médicos</span>
+            </a>
+
+            <a href="/view/agendarcitas"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>📅</span>
+                <span>Citas</span>
+            </a>
+
+            <a href="/view/historiaclinica"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>📋</span>
+                <span>Historias clínicas</span>
+            </a>
+
+            <a href="/view/inventario"
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                <span>📦</span>
+                <span>Inventario</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Parte inferior -->
+    <div class="border-t border-slate-700 p-4">
+
+        <a href="/cerrarsesion"
+           class="flex items-center gap-3 rounded-lg px-4 py-3 text-red-400 transition hover:bg-red-500/10 hover:text-red-300">
+
+            <span>🚪</span>
+            <span>Cerrar sesión</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+</body>
+</html>

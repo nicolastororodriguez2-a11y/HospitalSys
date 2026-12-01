@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | HospitalSys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<div class="flex min-h-screen">
+
+    <!-- MENU LATERAL -->
+    <aside class="w-64 bg-slate-900 text-white p-6">
+
+        <h1 class="text-2xl font-bold text-blue-400 mb-10">
+            🏥 HospitalSys
+        </h1>
+
+        <nav class="space-y-3">
+
+            <a href="/view/inicio"
+               class="block bg-blue-600 p-3 rounded-lg">
+                🏠 Inicio
+            </a>
+
+            <a href="/view/usuarios"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                👥 Usuarios
+            </a>
+
+            <a href="/view/pacientes"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                🧑‍⚕️ Pacientes
+            </a>
+
+            <a href="/view/medico"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                👨‍⚕️ Médicos
+            </a>
+
+            <a href="/view/agendarcitas"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                📅 Agendar citas
+            </a>
+
+            <a href="/view/historiaclinica"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                📋 Historias clínicas
+            </a>
+
+            <a href="/view/inventario"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                📦 Inventario
+            </a>
+
+            <a href="/view/reportes"
+               class="block p-3 hover:bg-slate-700 rounded-lg">
+                📊 Reportes
+            </a>
+
+        </nav>
+
+        <a href="/cerrarsesion"
+           class="block mt-12 p-3 text-red-400 hover:bg-slate-700 rounded-lg">
+            🚪 Cerrar sesión
+        </a>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 p-8">
+
+        <header class="flex justify-between items-center mb-10">
+
+            <div>
+                <h2 class="text-3xl font-bold text-slate-800">
+                    Panel principal
+                </h2>
+
+                <p class="text-slate-500 mt-2">
+                    Sistema de Gestión Hospitalaria
+                </p>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl shadow-sm">
+                <span class="text-slate-600">
+                    Bienvenido,
+                </span>
+
+                <strong th:text="${usuario.nombre}">
+                    Administrador
+                </strong>
+            </div>
+
+        </header>
+
+
+        <!-- BIENVENIDA -->
+        <section class="bg-blue-600 text-white p-8 rounded-2xl mb-8">
+
+            <h2 class="text-2xl font-bold mb-2">
+                ¡Bienvenido a HospitalSys!
+            </h2>
+
+            <p class="text-blue-100">
+                Administra la información hospitalaria desde un solo lugar.
+            </p>
+
+        </section>
+
+
+        <!-- TARJETAS -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">👥</div>
+                <h3 class="font-bold text-lg text-slate-800">Usuarios</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Gestiona los usuarios del sistema.
+                </p>
+                <a href="/view/usuarios"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver usuarios →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">🧑‍⚕️</div>
+                <h3 class="font-bold text-lg text-slate-800">Pacientes</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Consulta y administra pacientes.
+                </p>
+                <a href="/view/pacientes"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver pacientes →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">👨‍⚕️</div>
+                <h3 class="font-bold text-lg text-slate-800">Médicos</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Administra la información médica.
+                </p>
+                <a href="/view/medico"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver médicos →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">📅</div>
+                <h3 class="font-bold text-lg text-slate-800">Citas</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Programa y consulta citas médicas.
+                </p>
+                <a href="/view/agendarcitas"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver citas →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">📋</div>
+                <h3 class="font-bold text-lg text-slate-800">Historias clínicas</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Consulta las historias clínicas.
+                </p>
+                <a href="/view/historiaclinica"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver historias →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="text-3xl mb-4">📦</div>
+                <h3 class="font-bold text-lg text-slate-800">Inventario</h3>
+                <p class="text-slate-500 text-sm mt-2">
+                    Controla los suministros hospitalarios.
+                </p>
+                <a href="/view/inventario"
+                   class="inline-block mt-4 text-blue-600 font-semibold">
+                    Ver inventario →
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
